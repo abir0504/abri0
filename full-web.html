@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abri - Bangladeshi Betting Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        }
+        .blink {
+            animation: blink 1s linear infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        .game-card {
+            transition: all 0.3s ease;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Admin Controls (Hidden by default) -->
+    <div id="adminPanel" class="fixed top-0 left-0 w-full bg-black text-white p-4 hidden z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <h2 class="text-xl font-bold">Admin Controls</h2>
+            <button onclick="toggleAdminPanel()" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg">Close</button>
+        </div>
+        <div class="container mx-auto mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="bg-gray-800 p-4 rounded-lg">
+                <h3 class="font-bold mb-2">Set Match Result</h3>
+                <select id="matchSelect" class="w-full p-2 rounded bg-gray-700 text-white mb-2">
+                    <option value="match1">Sri Lanka vs South Africa (T20)</option>
+                    <option value="match2">বাংলাদেশ vs অস্ট্রেলিয়া (ODI)</option>
+                    <option value="match3">PSG vs ম্যানচেস্টার ইউনাইটেড</option>
+                </select>
+                <select id="resultSelect" class="w-full p-2 rounded bg-gray-700 text-white mb-2">
+                    <option value="win">Win</option>
+                    <option value="lose">Lose</option>
+                </select>
+                <input type="text" id="userId" placeholder="User ID" class="w-full p-2 rounded bg-gray-700 text-white mb-2">
+                <button onclick="setMatchResult()" class="w-full bg-green-500 hover:bg-green-600 px-4 py-2 rounded-lg">Set Result</button>
+            </div>
+            <div class="bg-gray-800 p-4 rounded-lg">
+                <h3 class="font-bold mb-2">Give Bonus</h3>
+                <input type="text" id="bonusUserId" placeholder="User ID" class="w-full p-2 rounded bg-gray-700 text-white mb-2">
+                <input type="number" id="bonusAmount" placeholder="Amount (BDT)" class="w-full p-2 rounded bg-gray-700 text-white mb-2">
+                <button onclick="giveBonus()" class="w-full bg-blue-500 hover:bg-blue-600 px-4 py-2 rounded-lg">Give Bonus</button>
+            </div>
+            <div class="bg-gray-800 p-4 rounded-lg">
+                <h3 class="font-bold mb-2">User Balances</h3>
+                <div id="userBalances" class="max-h-40 overflow-y-auto">
+                    <!-- User balances will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <div class="bg-white text-red-500 font-bold rounded-full w-10 h-10 flex items-center justify-center">
+                    <span class="text-xl">A</span>
+                </div>
+                <h1 class="text-2xl font-bold">Abri Betting</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <button id="adminBtn" onclick="toggleAdminPanel()" class="bg-yellow-500 hover:bg-yellow-600 px-4 py-2 rounded-lg hidden">
+                    <i class="fas fa-crown mr-2"></i>Admin
+                </button>
+                <button class="bg-white text-gray-800 px-4 py-2 rounded-lg font-medium">
+                    <a href="loginpagebet.html">Login</a>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- User Dashboard -->
+    <div class="container mx-auto px-4 py-6">
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Your Account</h2>
+                <button id="refreshBalance" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">
+                    <i class="fas fa-sync-alt"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-gray-100 p-4 rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Balance</span>
+                        <i class="fas fa-wallet text-blue-500"></i>
+                    </div>
+                    <p id="userBalance" class="text-2xl font-bold mt-2">৳0.00</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Bonus</span>
+                        <i class="fas fa-gift text-green-500"></i>
+                    </div>
+                    <p id="userBonus" class="text-2xl font-bold mt-2">৳0.00</p>
+                </div>
+                <div class="bg-gray-100 p-4 rounded-lg">
+                    <div class="flex justify-between items-center">
+                        <span class="text-gray-600">Active Bets</span>
+                        <i class="fas fa-list text-purple-500"></i>
+                    </div>
+                    <p id="activeBets" class="text-2xl font-bold mt-2">0</p>
+                </div>
+            </div>
+            <div class="mt-6">
+                <button onclick="openDepositModal()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg mr-3">
+                    <a href="diposit-page.html">Deposit</a>
+                </button>
+                <button onclick="openWithdrawModal()" class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+                    <i class="fas fa-hand-holding-usd mr-2"></i>Withdraw
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-lg shadow-md p-6 mb-6">
+            <h2 class="text-xl font-bold mb-4">Live Matches</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div id="match1" class="game-card border border-green-300 rounded-lg p-4 bg-gradient-to-br from-green-50 to-gray-50 relative">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="bg-green-500 text-white text-xs px-2 py-1 rounded">Cricket</span>
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded blink">LIVE</span>
+                    </div>
+                    <h3 class="font-bold mb-1">Sri Lanka vs South Africa (T20)</h3>
+                    <p class="text-sm text-gray-600 mb-3">Today, 7:30 PM | Mirpur</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-1 shadow-md border border-gray-200">
+                                <img src="https://flagcdn.com/bd.svg" alt="Bangladesh" class="w-8">
+                            </div>
+                            <span class="text-xs">BAN</span>
+                            <p id="banOdds" class="font-bold">2.35</p>
+                        </div>
+                        <div class="text-xl font-bold text-gray-400">VS</div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-1 shadow-md border border-gray-200">
+                                <img src="https://flagcdn.com/in.svg" alt="India" class="w-8">
+                            </div>
+                            <span class="text-xs">IND</span>
+                            <p id="indOdds" class="font-bold">1.45</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <input type="number" id="banBetAmount" placeholder="Amount (৳)" class="w-full p-2 rounded border border-gray-300 mb-2" min="100">
+                        <button onclick="placeBet('match1', 'BAN')" class="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
+                            Bet on BAN
+                        </button>
+                    </div>
+                    <div class="mt-2">
+                        <input type="number" id="indBetAmount" placeholder="Amount (৳)" class="w-full p-2 rounded border border-gray-300 mb-2" min="100">
+                        <button onclick="placeBet('match1', 'IND')" class="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+                            Bet on IND
+                        </button>
+                    </div>
+                </div>
+
+                <div id="match2" class="game-card border border-purple-300 rounded-lg p-4 bg-gradient-to-br from-purple-50 to-gray-50 relative">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="bg-purple-500 text-white text-xs px-2 py-1 rounded">Cricket</span>
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded blink">LIVE</span>
+                    </div>
+                    <h3 class="font-bold mb-1">বাংলাদেশ vs অস্ট্রেলিয়া (ODI)</h3>
+                    <p class="text-sm text-gray-600 mb-3">Tomorrow, 2:30 PM | Chittagong</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-1 shadow-md border border-gray-200">
+                                <img src="https://flagcdn.com/bd.svg" alt="Bangladesh" class="w-8">
+                            </div>
+                            <span class="text-xs">BAN</span>
+                            <p id="banOdds2" class="font-bold">3.10</p>
+                        </div>
+                        <div class="text-xl font-bold text-gray-400">VS</div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-1 shadow-md border border-gray-200">
+                                <img src="https://flagcdn.com/au.svg" alt="Australia" class="w-8">
+                            </div>
+                            <span class="text-xs">AUS</span>
+                            <p id="ausOdds" class="font-bold">1.25</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <input type="number" id="banBetAmount2" placeholder="Amount (৳)" class="w-full p-2 rounded border border-gray-300 mb-2" min="100">
+                        <button onclick="placeBet('match2', 'BAN')" class="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg">
+                            Bet on BAN
+                        </button>
+                    </div>
+                    <div class="mt-2">
+                        <input type="number" id="ausBetAmount" placeholder="Amount (৳)" class="w-full p-2 rounded border border-gray-300 mb-2" min="100">
+                        <button onclick="placeBet('match2', 'AUS')" class="w-full bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg">
+                            Bet on AUS
+                        </button>
+                    </div>
+                </div>
+
+                <div id="match3" class="game-card border border-blue-300 rounded-lg p-4 bg-gradient-to-br from-blue-50 to-gray-50 relative">
+                    <div class="flex justify-between items-center mb-2">
+                        <span class="bg-blue-500 text-white text-xs px-2 py-1 rounded">Football</span>
+                        <span class="bg-red-500 text-white text-xs px-2 py-1 rounded blink">LIVE</span>
+                    </div>
+                    <h3 class="font-bold mb-1">PSG vs ম্যানচেস্টার ইউনাইটেড</h3>
+                    <p class="text-sm text-gray-600 mb-3">Tonight, 12:45 AM | Europe</p>
+                    <div class="flex justify-between items-center mb-3">
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-1 shadow-md border border-gray-200">
+                                <img src="https://img.icons8.com/color/48/000000/psg-logo.png" alt="PSG" class="w-8">
+                            </div>
+                            <span class="text-xs">PSG</span>
+                            <p id="psgOdds" class="font-bold">1.90</p>
+                        </div>
+                        <div class="text-xl font-bold text-gray-400">VS</div>
+                        <div class="text-center">
+                            <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto mb-1 shadow-md border border-gray-200">
+                                <img src="https://img.icons8.com/color/48/000000/manchester-united.png" alt="Man Utd" class="w-8">
+                            </div>
+                            <span class="text-xs">MUN</span>
+                            <p id="munOdds" class="font-bold">2.15</p>
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <input type="number" id="psgBetAmount" placeholder="Amount (৳)" class="w-full p-2 rounded border border-gray-300 mb-2" min="100">
+                        <button onclick="placeBet('match3', 'PSG')" class="w-full bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg">
+                            Bet on PSG
+                        </button>
+                    </div>
+                    <div class="mt-2">
+                        <input type="number" id="munBetAmount" placeholder="Amount (৳)" class="w-full p-2 rounded border border-gray-300 mb-2" min="100">
+                        <button onclick="placeBet('match3', 'MUN')" class="w-full bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg">
+                            Bet on MUN
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Betting History -->
+        <div class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-xl font-bold mb-4">Betting History</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full bg-white">
+                    <thead>
+                        <tr class="bg-gray-100">
+                            <th class="py-2 px-4 border-b border-gray-200 text-left">Date</th>
+                            <th class="py-2 px-4 border-b border-gray-200 text-left">Match</th>
+                            <th class="py-2 px-4 border-b border-gray-200 text-left">Bet On</th>
+                            <th class="py-2 px-4 border-b border-gray-200 text-left">Amount</th>
+                            <th class="py-2 px-4 border-b border-gray-200 text-left">Odds</th>
+                            <th class="py-2 px-4 border-b border-gray-200 text-left">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="betHistory">
+                        <!-- Bet history will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Deposit Modal -->
+    <div id="depositModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg max-w-md w-full p-6">
+            <h2 class="text-xl font-bold mb-4">Deposit Funds</h2>
+            <form id="depositForm">
+                <div class="mb-4">
+                    <label for="depositAmount" class="block text-sm font-medium text-gray-700 mb-2">Amount (৳)</label>
+                    <input type="number" id="depositAmount" name="amount" placeholder="Enter amount" class="w-full p-2 border border-gray-300 rounded" required min="100">
+                </div>
+                <div class="mb-4">
+                    <label for="depositMethod" class="block text-sm font-medium text-gray-700 mb-2">Payment Method</label>
+                    <select id="depositMethod" name="method" class="w-full p-2 border border-gray-300 rounded">
+                        <option value="bkash">bKash</option>
+                        <option value="nagad">Nagad</option>
+                        <option value="rocket">Rocket</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+                                    <html lang="en">
+                                    <head>
+                                        <meta charset="utf-8" />
+                                        <meta name="viewport" content="width=device-width,initial-scale=1" />
+                                        <title>Profile - Abri Betting</title>
+                                        <script src="https://cdn.tailwindcss.com"></script>
+                                        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+                                    </head>
+                                    <body class="bg-gray-100 font-sans min-h-screen">
+                                        <!-- Top Nav -->
+                                        <nav class="bg-gradient-to-r from-blue-800 via-red-700 to-yellow-400 text-white p-4 shadow">
+                                            <div class="container mx-auto flex items-center justify-between">
+                                                <div class="flex items-center space-x-3">
+                                                    <div class="bg-white text-red-500 rounded-full w-10 h-10 flex items-center justify-center font-bold">A</div>
+                                                    <h1 class="text-xl font-semibold">Abri Betting</h1>
+                                                </div>
+                                                <div class="flex items-center space-x-3">
+                                                    <a href="loginpagebet.html" class="bg-white text-gray-800 px-3 py-2 rounded hover:opacity-90 flex items-center">
+                                                        <i class="fas fa-arrow-left mr-2"></i>Back
+                                                    </a>
+                                                    <button id="logoutBtn" class="hidden bg-white text-gray-800 px-3 py-2 rounded flex items-center">
+                                                        <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </nav>
+
+                                        <!-- Profile Container -->
+                                        <main class="container mx-auto p-6">
+                                            <section class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+                                                <!-- Profile Card -->
+                                                <div class="bg-white rounded-lg shadow p-6 flex flex-col items-center">
+                                                    <div id="avatar" class="w-28 h-28 rounded-full bg-gray-200 flex items-center justify-center overflow-hidden mb-4">
+                                                        <img id="avatarImg" src="" alt="Avatar" class="object-cover w-full h-full hidden">
+                                                        <span id="avatarInitial" class="text-4xl font-bold text-gray-600"></span>
+                                                    </div>
+                                                    <h2 id="displayName" class="text-2xl font-semibold mb-1">User</h2>
+                                                    <p id="displayEmail" class="text-sm text-gray-500 mb-4">user@example.com</p>
+
+                                                    <div class="w-full grid grid-cols-2 gap-3 text-center">
+                                                        <div class="bg-gray-50 p-3 rounded">
+                                                            <div class="text-xs text-gray-500">Balance</div>
+                                                            <div id="profileBalance" class="text-xl font-bold mt-1">৳0.00</div>
+                                                        </div>
+                                                        <div class="bg-gray-50 p-3 rounded">
+                                                            <div class="text-xs text-gray-500">Bonus</div>
+                                                            <div id="profileBonus" class="text-xl font-bold mt-1">৳0.00</div>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="w-full mt-4 space-y-2">
+                                                        <button id="editProfileBtn" class="w-full bg-blue-600 text-white py-2 rounded flex items-center justify-center">
+                                                            <i class="fas fa-user-edit mr-2"></i>Edit Profile
+                                                        </button>
+                                                        <button id="changePasswordBtn" class="w-full bg-gray-200 text-gray-800 py-2 rounded flex items-center justify-center">
+                                                            <i class="fas fa-key mr-2"></i>Change Password
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Action / Quick Links -->
+                                                <div class="md:col-span-2 space-y-6">
+                                                    <div class="bg-white rounded-lg shadow p-6">
+                                                        <div class="flex justify-between items-center mb-4">
+                                                            <h3 class="text-lg font-semibold">Quick Actions</h3>
+                                                            <div class="text-sm text-gray-500">Manage your account</div>
+                                                        </div>
+                                                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                                            <button onclick="openDeposit()" class="bg-green-500 text-white py-3 rounded flex items-center justify-center">
+                                                                <i class="fas fa-money-bill-wave mr-2"></i>Deposit
+                                                            </button>
+                                                            <button onclick="openWithdraw()" class="bg-red-500 text-white py-3 rounded flex items-center justify-center">
+                                                                <i class="fas fa-hand-holding-usd mr-2"></i>Withdraw
+                                                            </button>
+                                                            <button onclick="showHistory('bets')" class="bg-indigo-600 text-white py-3 rounded flex items-center justify-center">
+                                                                <i class="fas fa-list mr-2"></i>Bets & History
+                                                            </button>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="bg-white rounded-lg shadow p-6">
+                                                        <h3 class="text-lg font-semibold mb-3">Recent Activity</h3>
+                                                        <div id="activityList" class="space-y-3 text-sm text-gray-700">
+                                                            <!-- Activity items populated by JS -->
+                                                        </div>
+                                                        <div class="text-center mt-4">
+                                                            <button onclick="showHistory('all')" class="text-sm text-blue-600 hover:underline">View full history</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </section>
+                                        </main>
+
+                                        <!-- Edit Profile Modal -->
+                                        <div id="editModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+                                            <div class="bg-white rounded-lg w-full max-w-md p-6">
+                                                <h4 class="text-lg font-semibold mb-4">Edit Profile</h4>
+                                                <form id="editForm" class="space-y-3">
+                                                    <div>
+                                                        <label class="block text-sm text-gray-600 mb-1">Display Name</label>
+                                                        <input id="inputName" class="w-full border rounded px-3 py-2" />
+                                                    </div>
+                                                    <div>
+                                                        <label class="block text-sm text-gray-600 mb-1">Email</label>
+                                                        <input id="inputEmail" type="email" class="w-full border rounded px-3 py-2" />
+                                                    </div>
+                                                    <div>
+                                                        <label class="block text-sm text-gray-600 mb-1">Avatar URL (optional)</label>
+                                                        <input id="inputAvatar" class="w-full border rounded px-3 py-2" />
+                                                    </div>
+                                                    <div class="flex justify-end space-x-2 pt-2">
+                                                        <button type="button" onclick="closeEdit()" class="px-4 py-2 rounded bg-gray-200">Cancel</button>
+                                                        <button type="submit" class="px-4 py-2 rounded bg-blue-600 text-white">Save</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+
+                                        <!-- Change Password Modal (local only) -->
+                                        <div id="pwdModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-40">
+                                            <div class="bg-white rounded-lg w-full max-w-md p-6">
+                                                <h4 class="text-lg font-semibold mb-4">Change Password</h4>
+                                                <form id="pwdForm" class="space-y-3">
+                                                    <div>
+                                                        <label class="block text-sm text-gray-600 mb-1">Current Password</label>
+                                                        <input id="curPwd" type="password" class="w-full border rounded px-3 py-2" />
+                                                    </div>
+                                                    <div>
+                                                        <label class="block text-sm text-gray-600 mb-1">New Password</label>
+                                                        <input id="newPwd" type="password" class="w-full border rounded px-3 py-2" />
+                                                    </div>
+                                                    <div class="flex justify-end space-x-2 pt-2">
+                                                        <button type="button" onclick="closePwd()" class="px-4 py-2 rounded bg-gray-200">Cancel</button>
+                                                        <button type="submit" class="px-4 py-2 rounded bg-green-600 text-white">Update</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+
+                                        <!-- Simple Deposit/Withdraw Prompts -->
+                                        <div id="actionModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-40">
+                                            <div class="bg-white rounded-lg w-full max-w-sm p-6">
+                                                <h4 id="actionTitle" class="text-lg font-semibold mb-4">Action</h4>
+                                                <form id="actionForm" class="space-y-3">
+                                                    <div>
+                                                        <label class="block text-sm text-gray-600 mb-1">Amount (৳)</label>
+                                                        <input id="actionAmount" type="number" min="1" class="w-full border rounded px-3 py-2" />
+                                                    </div>
+                                                    <div class="flex justify-end space-x-2 pt-2">
+                                                        <button type="button" onclick="closeAction()" class="px-4 py-2 rounded bg-gray-200">Cancel</button>
+                                                        <button type="submit" class="px-4 py-2 rounded bg-indigo-600 text-white">Confirm</button>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+
+                                        <script>
+                                            // Simple localStorage-based profile for demo compatibility with the site
+                                            const defaultProfile = {
+                                                name: 'Guest User',
+                                                email: 'guest@example.com',
+                                                avatar: '',
+                                                balance: 0,
+                                                bonus: 0,
+                                                history: []
+                                            };
+
+                                            function loadProfile() {
+                                                const raw = localStorage.getItem('abri_profile');
+                                                const profile = raw ? JSON.parse(raw) : defaultProfile;
+                                                document.getElementById('displayName').textContent = profile.name;
+                                                document.getElementById('displayEmail').textContent = profile.email;
+                                                document.getElementById('profileBalance').textContent = '৳' + Number(profile.balance).toFixed(2);
+                                                document.getElementById('profileBonus').textContent = '৳' + Number(profile.bonus).toFixed(2);
+                                                const avatarImg = document.getElementById('avatarImg');
+                                                const avatarInitial = document.getElementById('avatarInitial');
+                                                if (profile.avatar) {
+                                                    avatarImg.src = profile.avatar;
+                                                    avatarImg.classList.remove('hidden');
+                                                    avatarInitial.classList.add('hidden');
+                                                } else {
+                                                    avatarImg.classList.add('hidden');
+                                                    avatarInitial.classList.remove('hidden');
+                                                    avatarInitial.textContent = (profile.name || 'U').charAt(0).toUpperCase();
+                                                }
+                                                renderActivity(profile.history || []);
+                                            }
+
+                                            function saveProfile(profile) {
+                                                localStorage.setItem('abri_profile', JSON.stringify(profile));
+                                                loadProfile();
+                                            }
+
+                                            function getProfile() {
+                                                const raw = localStorage.getItem('abri_profile');
+                                                return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(defaultProfile));
+                                            }
+
+                                            // Edit profile handlers
+                                            document.getElementById('editProfileBtn').addEventListener('click', () => {
+                                                const p = getProfile();
+                                                document.getElementById('inputName').value = p.name;
+                                                document.getElementById('inputEmail').value = p.email;
+                                                document.getElementById('inputAvatar').value = p.avatar || '';
+                                                document.getElementById('editModal').classList.remove('hidden');
+                                                document.getElementById('editModal').classList.add('flex');
+                                            });
+
+                                            function closeEdit() {
+                                                document.getElementById('editModal').classList.add('hidden');
+                                                document.getElementById('editModal').classList.remove('flex');
+                                            }
+
+                                            document.getElementById('editForm').addEventListener('submit', (e) => {
+                                                e.preventDefault();
+                                                const p = getProfile();
+                                                p.name = document.getElementById('inputName').value || p.name;
+                                                p.email = document.getElementById('inputEmail').value || p.email;
+                                                p.avatar = document.getElementById('inputAvatar').value || '';
+                                                saveProfile(p);
+                                                closeEdit();
+                                            });
+
+                                            // Password modal (local-only)
+                                            document.getElementById('changePasswordBtn').addEventListener('click', () => {
+                                                document.getElementById('pwdModal').classList.remove('hidden');
+                                                document.getElementById('pwdModal').classList.add('flex');
+                                            });
+                                            function closePwd() {
+                                                document.getElementById('pwdModal').classList.add('hidden');
+                                                document.getElementById('pwdModal').classList.remove('flex');
+                                                document.getElementById('pwdForm').reset();
+                                            }
+                                            document.getElementById('pwdForm').addEventListener('submit', (e) => {
+                                                e.preventDefault();
+                                                // For demo, we don't store passwords. Show a fake success and clear fields.
+                                                alert('Password updated (demo).');
+                                                closePwd();
+                                            });
+
+                                            // Simple activity rendering
+                                            function renderActivity(list) {
+                                                const container = document.getElementById('activityList');
+                                                container.innerHTML = '';
+                                                if (!list.length) {
+                                                    container.innerHTML = '<div class="text-sm text-gray-500">No recent activity.</div>';
+                                                    return;
+                                                }
+                                                list.slice().reverse().slice(0,5).forEach(it => {
+                                                    const el = document.createElement('div');
+                                                    el.className = 'flex items-start justify-between bg-gray-50 p-3 rounded';
+                                                    el.innerHTML = '<div><div class="text-sm font-medium">'+it.title+'</div><div class="text-xs text-gray-500">'+it.time+'</div></div><div class="text-sm font-semibold">'+it.amount+'</div>';
+                                                    container.appendChild(el);
+                                                });
+                                            }
+
+                                            // Deposit / Withdraw actions
+                                            function openDeposit() { openAction('Deposit'); }
+                                            function openWithdraw() { openAction('Withdraw'); }
+                                            function openAction(type) {
+                                                document.getElementById('actionTitle').textContent = type;
+                                                document.getElementById('actionAmount').value = '';
+                                                document.getElementById('actionModal').classList.remove('hidden');
+                                                document.getElementById('actionModal').classList.add('flex');
+                                                document.getElementById('actionModal').dataset.type = type;
+                                            }
+                                            function closeAction() {
+                                                document.getElementById('actionModal').classList.add('hidden');
+                                                document.getElementById('actionModal').classList.remove('flex');
+                                            }
+                                            document.getElementById('actionForm').addEventListener('submit', (e) => {
+                                                e.preventDefault();
+                                                const type = document.getElementById('actionModal').dataset.type;
+                                                const amount = Number(document.getElementById('actionAmount').value) || 0;
+                                                if (amount <= 0) { alert('Enter a valid amount.'); return; }
+                                                const p = getProfile();
+                                                if (type === 'Deposit') {
+                                                    p.balance = Number(p.balance) + amount;
+                                                    p.history = p.history || [];
+                                                    p.history.push({ title: 'Deposit', time: new Date().toLocaleString(), amount: '+৳' + amount.toFixed(2) });
+                                                } else {
+                                                    if (amount > Number(p.balance)) { alert('Insufficient balance.'); return; }
+                                                    p.balance = Number(p.balance) - amount;
+                                                    p.history = p.history || [];
+                                                    p.history.push({ title: 'Withdraw', time: new Date().toLocaleString(), amount: '-৳' + amount.toFixed(2) });
+                                                }
+                                                saveProfile(p);
+                                                closeAction();
+                                            });
+
+                                            // History viewer (simple)
+                                            function showHistory(filter) {
+                                                const p = getProfile();
+                                                const lines = (p.history || []).slice().reverse().map(h => `${h.time} — ${h.title} — ${h.amount}`);
+                                                alert((lines.length ? lines.join('\n') : 'No history available.'));
+                                            }
+
+                                            // Small demo activity on first load
+                                            if (!localStorage.getItem('abri_profile')) {
+                                                const demo = JSON.parse(JSON.stringify(defaultProfile));
+                                                demo.name = 'Demo Player';
+                                                demo.email = 'demo@abri.example';
+                                                demo.balance = 1500.50;
+                                                demo.bonus = 100;
+                                                demo.history = [
+                                                    { title: 'Bet Lost: BAN vs IND', time: new Date(Date.now()-3600*1000).toLocaleString(), amount: '-৳200.00' },
+                                                    { title: 'Deposit', time: new Date(Date.now()-7200*1000).toLocaleString(), amount: '+৳1000.00' },
+                                                    { title: 'Bonus Received', time: new Date(Date.now()-10800*1000).toLocaleString(), amount: '+৳100.00' }
+                                                ];
+                                                localStorage.setItem('abri_profile', JSON.stringify(demo));
+                                            }
+
+                                            // Initialize
+                                            loadProfile();
+                                        </script>
+                                    </body>
+                                    </html></button>

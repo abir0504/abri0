@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bKash Deposit - Abri Betting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        }
+        .bkash-header {
+            background: linear-gradient(to right, #e2136e, #f05f28);
+        }
+        .bkash-btn {
+            background-color: #e2136e;
+            color: white;
+        }
+        .bkash-btn:hover {
+            background-color: #c0105d;
+        }
+        .instruction-step {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .instruction-step:before {
+            content: attr(data-step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #e2136e;
+            color: white;
+            width: 1.5rem;
+            height: 1.5rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: bold;
+        }
+        .payment-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid #e2136e;
+        }
+        .payment-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .copy-btn {
+            transition: all 0.2s ease;
+        }
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-red-500 font-bold rounded-full w-10 h-10 flex items-center justify-center">
+                    <span class="text-xl">A</span>
+                </div>
+                <h1 class="text-xl md:text-2xl font-bold">Abri Betting</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center bg-black bg-opacity-30 px-3 py-1 rounded-full">
+                    <i class="fas fa-wallet mr-2 text-blue-300"></i>
+                    <span class="font-bold">৳5,420.00</span>
+                </div>
+                <a href="deposit.html" class="bg-white text-gray-800 px-3 py-1 rounded-lg font-medium text-sm">
+                    <i class="fas fa-arrow-left mr-1"></i> Back
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mx-auto px-4 py-8 max-w-md">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <!-- Page Header with bKash Logo -->
+            <div class="bkash-header p-6 text-white text-center">
+                <div class="flex justify-center mb-3">
+                    <img src="https://seeklogo.com/images/B/bkash-logo-F4D5D9D875-seeklogo.com.png" 
+                         alt="bKash Logo" class="h-12">
+                </div>
+                <h2 class="text-2xl font-bold">Instant bKash Deposit</h2>
+                <p class="text-sm opacity-90 mt-1">Get your funds in seconds with Bangladesh's #1 mobile wallet</p>
+            </div>
+
+            <!-- Deposit Form -->
+            <div class="p-6">
+                <!-- Amount Selection -->
+                <div class="mb-6">
+                    <label for="amount" class="block text-sm font-medium text-gray-700 mb-2">Enter Amount (BDT)</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-500">৳</span>
+                        </div>
+                        <input type="number" id="amount" min="100" value="500" step="100" 
+                               class="pl-8 w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div class="flex gap-2 mt-2 flex-wrap">
+                        <button onclick="setQuickAmount(100)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">100</button>
+                        <button onclick="setQuickAmount(500)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">500</button>
+                        <button onclick="setQuickAmount(1000)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">1,000</button>
+                        <button onclick="setQuickAmount(2000)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">2,000</button>
+                        <button onclick="setQuickAmount(5000)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">5,000</button>
+                    </div>
+                </div>
+
+                <!-- Payment Information Card -->
+                <div class="payment-card bg-blue-50 rounded-lg p-4 mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-info-circle text-blue-500 mr-2"></i> Send Payment To
+                    </h3>
+                    
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">bKash Account Number</label>
+                            <div class="flex justify-between items-center bg-white p-3 rounded border border-gray-300">
+                                <span class="font-bold text-gray-800">017XXXXXXXX</span>
+                                <button onclick="copyToClipboard('017XXXXXXXX')" 
+                                        class="copy-btn bg-gray-100 hover:bg-gray-200 p-1 rounded text-gray-700">
+                                    <i class="fas fa-copy text-sm"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">Amount to Send</label>
+                            <div class="flex justify-between items-center bg-white p-3 rounded border border-gray-300">
+                                <span id="displayAmount" class="font-bold text-gray-800">৳500.00</span>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-medium text-gray-500 mb-1">Reference Code</label>
+                            <div class="flex justify-between items-center bg-white p-3 rounded border border-gray-300">
+                                <span id="referenceCode" class="font-bold text-gray-800">ABRI8342</span>
+                                <button onclick="copyToClipboard('ABRI8342')" 
+                                        class="copy-btn bg-gray-100 hover:bg-gray-200 p-1 rounded text-gray-700">
+                                    <i class="fas fa-copy text-sm"></i> Copy
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step-by-Step Instructions -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-list-ol text-blue-500 mr-2"></i> How to Complete Payment
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div class="instruction-step" data-step="1">
+                            <h4 class="font-medium text-gray-800">Dial <span class="font-bold">*247#</span></h4>
+                            <p class="text-sm text-gray-600 mt-1">Open your bKash mobile menu</p>
+                        </div>
+                        
+                        <div class="instruction-step" data-step="2">
+                            <h4 class="font-medium text-gray-800">Select <span class="font-bold">"Send Money"</span></h4>
+                            <p class="text-sm text-gray-600 mt-1">Choose option 1 from the menu</p>
+                        </div>
+                        
+                        <div class="instruction-step" data-step="3">
+                            <h4 class="font-medium text-gray-800">Enter our bKash number</h4>
+                            <p class="text-sm text-gray-600 mt-1"><span id="bkashNumberDisplay">017XXXXXXXX</span> (Use the copy button above)</p>
+                        </div>
+                        
+                        <div class="instruction-step" data-step="4">
+                            <h4 class="font-medium text-gray-800">Enter the amount</h4>
+                            <p class="text-sm text-gray-600 mt-1">৳<span id="amountDisplay">500.00</span> (Must match exactly)</p>
+                        </div>
+                        
+                        <div class="instruction-step" data-step="5">
+                            <h4 class="font-medium text-gray-800">Enter the reference</h4>
+                            <p class="text-sm text-gray-600 mt-1"><span id="refDisplay">ABRI8342</span> (Use the copy button above)</p>
+                        </div>
+                        
+                        <div class="instruction-step" data-step="6">
+                            <h4 class="font-medium text-gray-800">Enter your bKash PIN</h4>
+                            <p class="text-sm text-gray-600 mt-1">Complete the transaction securely</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transaction Verification -->
+                <div class="mb-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3 flex items-center">
+                        <i class="fas fa-check-circle text-blue-500 mr-2"></i> Verify Your Payment
+                    </h3>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label for="txnId" class="block text-sm font-medium text-gray-700 mb-1">bKash Transaction ID (TXN ID)</label>
+                            <div class="relative">
+                                <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                                    <span class="text-gray-500">#</span>
+                                </div>
+                                <input type="text" id="txnId" 
+                                       class="pl-8 w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                       placeholder="2M9A4B7X3Z">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label for="senderNumber" class="block text-sm font-medium text-gray-700 mb-1">Your bKash Number</label>
+                            <div class="flex">
+                                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-200 text-gray-700 text-sm">+880</span>
+                                <input type="tel" id="senderNumber" 
+                                       class="flex-1 px-4 py-2 rounded-r-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                       pattern="[0-9]{10}" placeholder="1XXXXXXXXX">
+                            </div>
+                        </div>
+                        
+                        <button id="verifyBtn" class="bkash-btn w-full py-3 px-4 rounded-lg font-bold mt-4">
+                            <i class="fas fa-check-circle mr-2"></i> Verify Payment
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Support Information -->
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-headset text-yellow-500 mt-1"></i>
+                        </div>
+                        <div class="ml-3">
+                            <h3 class="text-sm font-medium text-yellow-800">Need help with your deposit?</h3>
+                            <div class="mt-2 text-sm text-yellow-700">
+                                <p>Contact our 24/7 support: <span class="font-bold">0131390119</span> (WhatsApp)</p>
+                                <p class="mt-1">Or email: <span class="font-bold">support@abribetting.com</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize variables
+        let referenceNumber = 'ABRI' + Math.floor(1000 + Math.random() * 9000);
+        document.getElementById('referenceCode').textContent = referenceNumber;
+        document.getElementById('refDisplay').textContent = referenceNumber;
+
+        // Amount adjustment functions
+        function adjustAmount(change) {
+            const amountInput = document.getElementById('amount');
+            let currentValue = parseInt(amountInput.value) || 0;
+            
+            if (change === 'max') {
+                amountInput.value = 10000;
+            } else {
+                currentValue += change;
+                if (currentValue < 100) currentValue = 100;
+                if (currentValue > 10000) currentValue = 10000;
+                amountInput.value = currentValue;
+            }
+            
+            updateDisplayAmount();
+        }
+
+        function setQuickAmount(amount) {
+            document.getElementById('amount').value = amount;
+            updateDisplayAmount();
+        }
+
+        function updateDisplayAmount() {
+            const amount = document.getElementById('amount').value;
+            document.getElementById('displayAmount').textContent = '৳' + parseFloat(amount).toFixed(2);
+            document.getElementById('amountDisplay').textContent = parseFloat(amount).toFixed(2);
+        }
+
+        // Copy to clipboard function
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Copied to clipboard: ' + text);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+            });
+        }
+
+        // Initialize display amount
+        updateDisplayAmount();
+
+        // Listen for amount changes
+        document.getElementById('amount').addEventListener('input', updateDisplayAmount);
+
+        // Verify button functionality
+        document.getElementById('verifyBtn').addEventListener('click', function() {
+            const txnId = document.getElementById('txnId').value.trim();
+            const senderNumber = document.getElementById('senderNumber').value.trim();
+            
+            if (!txnId || txnId.length < 8) {
+                alert('Please enter a valid bKash Transaction ID');
+                return;
+            }
+            
+            if (!senderNumber || !/^1[0-9]{9}$/.test(senderNumber)) {
+                alert('Please enter a valid Bangladeshi mobile number (without +880)');
+                return;
+            }
+            
+            // In a real app, you would send this to your backend for verification
+            alert('Verification request sent! We\'ll confirm your deposit shortly.');
+            
+            // Reset form
+            document.getElementById('amount').value = 100;
+            document.getElementById('txnId').value = '';
+            document.getElementById('senderNumber').value = '';
+            updateDisplayAmount();
+            
+            // Generate new reference for next deposit
+            referenceNumber = 'ABRI' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('referenceCode').textContent = referenceNumber;
+            document.getElementById('refDisplay').textContent = referenceNumber;
+        });
+    </script>
+</body>
+</html>

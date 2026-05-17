@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Register - Abri Betting</title>
+    <style>
+        /* Theme colors */
+        :root {
+            --header-gradient-start: #1a2a6c; /* dark purple */
+            --header-gradient-end: #fdbb2d; /* orange */
+            --background-color: #F4F5F7; /* light grey */
+            --container-bg: #fff;
+            --button-login-bg: #fff;
+            --button-login-color: #2D2B5A;
+            --button-register-bg: var(--header-gradient-start);
+            --button-register-color: #fff;
+            --input-border-color: #ccc;
+            --input-focus-border: var(--header-gradient-end);
+            --error-color: #b21f1f;
+        }
+
+        /* Reset */
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: #222;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, var(--header-gradient-start), var(--header-gradient-end));
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #fff;
+            box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+        }
+        .logo-circle {
+            background: #e74c3c; /* red circle */
+            color: #fff;
+            font-weight: 700;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 12px;
+            font-size: 1.25rem;
+        }
+
+        /* Login Button in header */
+        .login-btn {
+            background: var(--button-login-bg);
+            color: var(--button-login-color);
+            padding: 8px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 2px 5px rgb(0 0 0 / 0.1);
+        }
+        .login-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* Container */
+        main {
+            max-width: 440px;
+            margin: 40px auto;
+            background: var(--container-bg);
+            border-radius: 10px;
+            padding: 32px 36px;
+            box-shadow: 0 2px 10px rgb(0 0 0 / 0.1);
+        }
+
+        /* Form Heading */
+        main h2 {
+            margin-bottom: 24px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--header-gradient-start);
+            text-align: center;
+        }
+
+        /* Form Styles */
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #333;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"] {
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border: 1.8px solid var(--input-border-color);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="password"]:focus {
+            border-color: var(--input-focus-border);
+            outline: none;
+        }
+
+        /* Register Button */
+        .register-btn {
+            background: var(--button-register-bg);
+            color: var(--button-register-color);
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 10px;
+        }
+        .register-btn:hover {
+            background: var(--header-gradient-end);
+        }
+
+        /* Info Text */
+        .info-text {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .info-text a {
+            color: var(--header-gradient-start);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .info-text a:hover {
+            text-decoration: underline;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <div class="logo-circle">A</div>
+            Abri Betting
+        </div>
+        <button class="login-btn" onclick="location.href='login.html'">Login</button>
+    </header>
+
+    <main>
+        <h2>Create Your Account</h2>
+        <form action="/register" method="POST">
+            <label for="username">Username</label>
+            <input type="text" id="username" name="username" required placeholder="Enter your username" />
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="Enter your email" />
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required placeholder="Enter your password" />
+
+            <label for="confirm-password">Confirm Password</label>
+            <input type="password" id="confirm-password" name="confirm_password" required placeholder="Confirm your password" />
+
+            <button type="submit" class="register-btn"><a href="loginpagebet.html">Register</a></button>
+        </form>
+        <p class="info-text">Already have an account? <a href="loginpagebet.html">Login here</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Game - Abri Betting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #343f6b, #b21f1f, #fdbb2d);
+        }
+        .blink {
+            animation: blink 1s linear infinite;
+        }
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        /* Aviator Game Styles */
+        #aviatorCanvas {
+            background-color: #0f172a;
+            border-radius: 0.5rem;
+        }
+        .multiplier-display {
+            font-size: 2.5rem;
+            font-weight: bold;
+            transition: all 0.1s;
+        }
+        .cashout-btn {
+            transition: all 0.2s;
+        }
+        .cashout-btn:active {
+            transform: scale(0.95);
+        }
+        .bet-history-item {
+            animation: slideIn 0.3s ease-out;
+        }
+        @keyframes slideIn {
+            from { transform: translateX(30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .plane-animation {
+            position: absolute;
+            transition: left 0.1s linear;
+        }
+        .red-line {
+            height: 2px;
+            background-color: rgba(239, 68, 68, 0.8);
+            position: absolute;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-white">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-red-500 font-bold rounded-full w-10 h-10 flex items-center justify-center">
+                    <span class="text-xl">A</span>
+                </div>
+                <h1 class="text-xl md:text-2xl font-bold">Abri Aviator</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center bg-black bg-opacity-30 px-3 py-1 rounded-full">
+                    <i class="fas fa-wallet mr-2 text-blue-300"></i>
+                    <span class="font-bold">৳11,250.00</span>
+                </div>
+                <a href="#" class="bg-white text-gray-800 px-3 py-1 rounded-lg font-medium text-sm">
+                    <i class="fas fa-arrow-left mr-1"></i> Back
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Game Container -->
+    <div class="container mx-auto px-4 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <!-- Game Canvas -->
+            <div class="lg:col-span-2">
+                <div class="relative overflow-hidden rounded-lg">
+                    <div class="absolute top-4 left-4 z-10">
+                        <div class="bg-black bg-opacity-50 text-white px-3 py-1 rounded-full flex items-center">
+                            <span class="bg-red-500 rounded-full h-2 w-2 mr-2 blink"></span>
+                            <span class="text-xs">Round #<span id="roundNumber">1028</span></span>
+                        </div>
+                    </div>
+                    <div id="gameContainer" class="relative">
+                        <canvas id="aviatorCanvas" width="100%" height="300"></canvas>
+                        <div id="plane" class="plane-animation top-1/2">
+                            <i class="fas fa-plane text-red-500 text-3xl transform -translate-y-1/2"></i>
+                        </div>
+                        <div id="redLine" class="red-line top-1/2 w-full opacity-0"></div>
+                    </div>
+                    
+                    <div class="bg-gray-800 p-4">
+                        <div class="flex flex-wrap justify-between items-center gap-4">
+                            <div class="flex-1 min-w-[200px]">
+                                <div class="text-sm text-gray-400">Current Multiplier</div>
+                                <div id="currentMultiplier" class="multiplier-display text-green-400">1.00x</div>
+                            </div>
+                            <div class="flex-1 min-w-[200px]">
+                                <div class="text-sm text-gray-400">Your Bet</div>
+                                <div>
+                                    <span id="playerBetAmount" class="font-bold">৳0.00</span>
+                                    <span id="playerPotentialWin" class="text-xs text-gray-400 ml-2">(৳0.00)</span>
+                                </div>
+                            </div>
+                            <button id="cashoutBtn" 
+                                    class="cashout-btn bg-red-600 hover:bg-red-700 text-white py-3 px-6 rounded-lg font-bold hidden">
+                                Cashout <span id="cashoutMultiplier">1.00x</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Games History -->
+                <div class="mt-6 bg-gray-800 rounded-lg p-4">
+                    <h3 class="font-bold mb-3 flex items-center">
+                        <i class="fas fa-history mr-2"></i> Recent Multipliers
+                    </h3>
+                    <div class="flex gap-2 overflow-x-auto pb-2">
+                        <!-- Recent multipliers will be added here -->
+                        <div class="bg-red-900 text-white px-3 py-1 rounded-full text-sm">1.12x</div>
+                        <div class="bg-red-900 text-white px-3 py-1 rounded-full text-sm">1.45x</div>
+                        <div class="bg-green-900 text-white px-3 py-1 rounded-full text-sm">3.76x</div>
+                        <div class="bg-red-900 text-white px-3 py-1 rounded-full text-sm">1.02x</div>
+                        <div class="bg-green-900 text-white px-3 py-1 rounded-full text-sm">5.21x</div>
+                        <div class="bg-green-900 text-white px-3 py-1 rounded-full text-sm">2.34x</div>
+                        <div class="bg-red-900 text-white px-3 py-1 rounded-full text-sm">1.56x</div>
+                        <div class="bg-red-900 text-white px-3 py-1 rounded-full text-sm">1.89x</div>
+                        <div class="bg-green-900 text-white px-3 py-1 rounded-full text-sm">8.43x</div>
+                        <div class="bg-red-900 text-white px-3 py-1 rounded-full text-sm">1.23x</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Betting Panel -->
+            <div class="lg:col-span-1">
+                <div class="bg-gray-800 rounded-lg p-4 sticky top-4">
+                    <!-- Bet Amount -->
+                    <div class="mb-4">
+                        <label for="betAmount" class="block text-sm font-medium text-gray-300 mb-1">Bet Amount (₭)</label>
+                        <div class="relative">
+                            <input type="number" id="betAmount" min="100" value="100" step="100" 
+                                   class="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div class="absolute right-3 top-3 flex gap-1">
+                                <button onclick="adjustBet(0.5)" class="text-xs bg-gray-600 hover:bg-gray-500 px-2 py-1 rounded">½</button>
+                                <button onclick="adjustBet(2)" class="text-xs bg-gray-600 hover:bg-gray-500 px-2 py-1 rounded">2×</button>
+                                <button onclick="adjustBet('max')" class="text-xs bg-gray-600 hover:bg-gray-500 px-2 py-1 rounded">Max</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="setQuickBet(100)" class="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">100</button>
+                            <button onclick="setQuickBet(500)" class="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">500</button>
+                            <button onclick="setQuickBet(1000)" class="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">1K</button>
+                            <button onclick="setQuickBet(5000)" class="text-xs bg-gray-700 hover:bg-gray-600 px-3 py-1 rounded">5K</button>
+                        </div>
+                    </div>
+
+                    <!-- Auto Cashout -->
+                    <div class="mb-4">
+                        <label for="autoCashout" class="block text-sm font-medium text-gray-300 mb-1">Auto Cashout (x)</label>
+                        <input type="number" id="autoCashout" min="1.1" step="0.1" value="2.0" 
+                               class="w-full bg-gray-700 text-white px-4 py-3 rounded-lg border border-gray-600 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        <div class="flex justify-between text-xs text-gray-400 mt-1">
+                            <span>1.1x</span>
+                            <span>10x</span>
+                        </div>
+                    </div>
+
+                    <!-- Place Bet Button -->
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <button id="placeBetBtn" 
+                                class="bg-green-600 hover:bg-green-700 text-white py-3 px-4 rounded-lg font-bold col-span-2">
+                            Place Bet (৳<span id="displayBetAmount">100</span>)
+                        </button>
+                    </div>
+
+                    <!-- Bet History -->
+                    <div class="pt-4 border-t border-gray-700">
+                        <h3 class="font-bold mb-3 flex items-center">
+                            <i class="fas fa-list-alt mr-2"></i> Your Bets
+                        </h3>
+                        <div id="betHistory" class="space-y-2 max-h-60 overflow-y-auto pr-2">
+                            <!-- Example bet history items -->
+                            <div class="bet-history-item bg-gray-700 bg-opacity-50 p-2 rounded flex justify-between items-center">
+                                <div class="text-xs">
+                                    <div class="font-bold">1.85x</div>
+                                    <div class="text-gray-400">Cashout</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-green-400">৳185.00</div>
+                                    <div class="text-xs text-gray-400">+৳85.00</div>
+                                </div>
+                            </div>
+                            <div class="bet-history-item bg-gray-700 bg-opacity-50 p-2 rounded flex justify-between items-center">
+                                <div class="text-xs">
+                                    <div class="font-bold">0.00x</div>
+                                    <div class="text-gray-400">Crashed</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-red-400">৳0.00</div>
+                                    <div class="text-xs text-gray-400">-৳100.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Game Variables
+        let gameState = 'waiting'; // waiting, playing, crashed
+        let currentMultiplier = 1.0;
+        let playerBet = 0;
+        let playerAutoCashout = 2.0;
+        let playerHasBet = false;
+        let crashedAt = 0;
+        let gameInterval;
+        let planePosition = 0;
+        const canvas = document.getElementById('aviatorCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Initialize canvas size
+        function initCanvas() {
+            const container = document.getElementById('gameContainer');
+            canvas.width = container.offsetWidth;
+            canvas.height = 300;
+            drawGame();
+        }
+        
+        // Draw game elements
+        function drawGame() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            
+            // Draw grid lines
+            ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+            ctx.lineWidth = 1;
+            for (let x = 0; x <= canvas.width; x += canvas.width / 10) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            
+            // Draw curve based on game state
+            if (gameState === 'playing' || gameState === 'crashed') {
+                ctx.strokeStyle = '#3B82F6';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(0, canvas.height);
+                
+                // Draw exponential curve that will eventually crash
+                const crashPoint = crashedAt || (canvas.width * 0.7 + Math.random() * canvas.width * 0.3);
+                for (let x = 0; x <= planePosition; x++) {
+                    const progress = x / crashPoint;
+                    let y;
+                    
+                    if (x < crashPoint) {
+                        // Exponential growth before crash
+                        const expFactor = 0.02;
+                        y = canvas.height - (Math.exp(progress * expFactor * 10) - 1) / (Math.exp(expFactor * 10) - 1) * canvas.height * 0.9;
+                    } else {
+                        // Sharp drop after crash
+                        y = canvas.height;
+                    }
+                    
+                    ctx.lineTo(x, y);
+                    
+                    // Update current multiplier based on progress
+                    if (x === Math.floor(planePosition)) {
+                        const multiplierProgress = x / (crashPoint * 0.8); // Slow down multiplier growth near crash
+                        currentMultiplier = 1 + (Math.exp(multiplierProgress * 2) - 1) * 20; // Exponential growth
+                        if (gameState === 'crashed') currentMultiplier = crashedAt;
+                        updateMultiplierDisplay();
+                    }
+                }
+                ctx.stroke();
+            }
+        }
+        
+        // Update multiplier display
+        function updateMultiplierDisplay() {
+            const multiplierElement = document.getElementById('currentMultiplier');
+            const cashoutMultiplier = document.getElementById('cashoutMultiplier');
+            const displayValue = gameState === 'crashed' ? crashedAt.toFixed(2) : currentMultiplier.toFixed(2);
+            
+            multiplierElement.textContent = displayValue + 'x';
+            cashoutMultiplier.textContent = displayValue + 'x';
+            
+            // Color changes based on multiplier
+            if (currentMultiplier < 1.5) {
+                multiplierElement.className = 'multiplier-display text-red-400';
+            } else if (currentMultiplier < 3) {
+                multiplierElement.className = 'multiplier-display text-yellow-400';
+            } else {
+                multiplierElement.className = 'multiplier-display text-green-400';
+            }
+            
+            // Update potential win
+            if (playerHasBet) {
+                document.getElementById('playerPotentialWin').textContent = 
+                    '(৳' + (playerBet * currentMultiplier).toFixed(2) + ')';
+            }
+            
+            // Auto cashout check
+            if (playerHasBet && gameState === 'playing' && currentMultiplier >= playerAutoCashout) {
+                cashout();
+            }
+        }
+        
+        // Plane animation
+        function animatePlane() {
+            const plane = document.getElementById('plane');
+            const containerWidth = canvas.width;
+            
+            if (gameState === 'playing') {
+                planePosition += containerWidth / 200; // Speed of plane
+                plane.style.left = Math.min(planePosition, containerWidth) + 'px';
+                
+                // Check if crashed
+                const crashPoint = crashedAt * containerWidth;
+                if (!crashedAt && planePosition > containerWidth * 0.7) {
+                    // Random chance to crash increases as plane moves right
+                    const crashChance = 0.01 + (planePosition - containerWidth * 0.7) / (containerWidth * 0.3);
+                    if (Math.random() < crashChance) {
+                        crashedAt = currentMultiplier;
+                        setTimeout(() => {
+                            gameState = 'crashed';
+                            showRedLine();
+                            setTimeout(endRound, 1000);
+                        }, 100);
+                    }
+                }
+                
+                // Force crash if gone too far (safety)
+                if (planePosition > containerWidth * 1.1) {
+                    crashedAt = currentMultiplier;
+                    gameState = 'crashed';
+                    showRedLine();
+                    setTimeout(endRound, 1000);
+                }
+            }
+            
+            drawGame();
+        }
+        
+        // Show red crash line
+        function showRedLine() {
+            const redLine = document.getElementById('redLine');
+            redLine.style.left = planePosition + 'px';
+            redLine.style.opacity = '1';
+            setTimeout(() => {
+                redLine.style.opacity = '0';
+            }, 1000);
+        }
+        
+        // Start new round
+        function startRound() {
+            gameState = 'waiting';
+            currentMultiplier = 1.0;
+            playerHasBet = false;
+            crashedAt = 0;
+            planePosition = 0;
+            
+            document.getElementById('roundNumber').textContent

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit - Abri Betting</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+        }
+        .payment-method {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .payment-method:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .payment-method.selected {
+            border: 2px solid #3B82F6;
+            background-color: rgba(59, 130, 246, 0.1);
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <!-- Navigation -->
+    <nav class="gradient-bg text-white shadow-lg">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-white text-red-500 font-bold rounded-full w-10 h-10 flex items-center justify-center">
+                    <span class="text-xl">A</span>
+                </div>
+                <h1 class="text-xl md:text-2xl font-bold">Abri Betting</h1>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="hidden md:flex items-center bg-black bg-opacity-30 px-3 py-1 rounded-full">
+                    <i class="fas fa-wallet mr-2 text-blue-300"></i>
+                    <span class="font-bold">৳5,420.00</span>
+                </div>
+                <a href="home.html" class="bg-white text-gray-800 px-3 py-1 rounded-lg font-medium text-sm">
+                    <i class="fas fa-arrow-left mr-1"></i> Back
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Deposit Page Content -->
+    <div class="container mx-auto px-4 py-8 max-w-4xl">
+        <div class="bg-white rounded-xl shadow-md overflow-hidden">
+            <!-- Page Header -->
+            <div class="bg-gradient-to-r from-blue-500 to-blue-700 p-6 text-white">
+                <h2 class="text-2xl font-bold flex items-center">
+                    <i class="fas fa-money-bill-wave mr-3"></i> Deposit Funds
+                </h2>
+                <p class="text-sm opacity-90 mt-1">Add money to your account instantly using Bangladeshi payment methods</p>
+            </div>
+
+            <!-- Main Content -->
+            <div class="p-6">
+                <!-- Payment Method Tabs -->
+                <div class="mb-6">
+                    <div class="flex border-b border-gray-200">
+                        <button class="tab-btn py-2 px-4 font-medium text-blue-500 border-b-2 border-blue-500" 
+                                data-tab="mobile-banking">
+                            Mobile Banking
+                        </button>
+                        <button class="tab-btn py-2 px-4 font-medium text-gray-500" 
+                                data-tab="bank-transfer">
+                            Bank Transfer
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Banking Tab Content -->
+                <div id="mobile-banking" class="tab-content active">
+                    <!-- Payment Method Selection -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-medium mb-3">Select Payment Method</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="payment-method p-4 border rounded-lg text-center"
+                                 data-method="bkash" onclick="selectPaymentMethod('bkash')">
+                                <img src="https://seeklogo.com/images/B/bkash-logo-F4D5D9D875-seeklogo.com.png" 
+                                     alt="bKash" class="h-10 mx-auto mb-2">
+                                     <a href="bKash-deposit-page.html">bKash</a>
+                            </div>
+                            <div class="payment-method p-4 border rounded-lg text-center"
+                                 data-method="nagad" onclick="selectPaymentMethod('nagad')">
+                                <img src="https://seeklogo.com/images/N/nagad-logo-4B0C5CEC8B-seeklogo.com.png" 
+                                     alt="Nagad" class="h-10 mx-auto mb-2">
+                                <span class="text-sm">Nagad</span>
+                            </div>
+                            <div class="payment-method p-4 border rounded-lg text-center"
+                                 data-method="rocket" onclick="selectPaymentMethod('rocket')">
+                                <img src="https://seeklogo.com/images/D/dutch-bangla-rocket-logo-5AEA8D8A5D-seeklogo.com.png" 
+                                     alt="Rocket" class="h-10 mx-auto mb-2">
+                                <span class="text-sm">Rocket</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Amount Input -->
+                    <div class="mb-6">
+                        <h3 class="text-lg font-medium mb-3">Deposit Amount (BDT)</h3>
+                        <div class="relative">
+                            <input type="number" id="depositAmount" min="100" value="100" step="100" 
+                                   class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            <div class="absolute right-3 top-3 flex gap-1">
+                                <button onclick="adjustAmount(100)" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">+100</button>
+                                <button onclick="adjustAmount(-100)" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">-100</button>
+                                <button onclick="setMaxAmount()" class="text-xs bg-gray-200 hover:bg-gray-300 px-2 py-1 rounded">Max</button>
+                            </div>
+                        </div>
+                        <div class="flex gap-2 mt-2">
+                            <button onclick="setQuickAmount(500)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">500</button>
+                            <button onclick="setQuickAmount(1000)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">1,000</button>
+                            <button onclick="setQuickAmount(5000)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">5,000</button>
+                            <button onclick="setQuickAmount(10000)" class="text-xs bg-gray-200 hover:bg-gray-300 px-3 py-1 rounded">10,000</button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Instructions -->
+                    <div id="paymentInstructions" class="hidden bg-blue-50 border border-blue-200 rounded-lg p-4 mb-6">
+                        <h4 class="font-bold text-blue-800 mb-2">Payment Instructions</h4>
+                        <div id="bkashInstructions" class="payment-instruction">
+                            <ol class="list-decimal list-inside text-sm space-y-1">
+                                <li>Go to your bKash Mobile Menu by dialing <span class="font-bold">*247#</span></li>
+                                <li>Select <span class="font-bold">"Send Money"</span></li>
+                                <li>Enter our bKash Account: <span class="font-bold">017XXXXXXXX</span></li>
+                                <li>Enter Amount: <span id="bkashAmount" class="font-bold">৳100</span></li>
+                                <li>Enter Reference: <span id="bkashRef" class="font-bold">ABRI1234</span></li>
+                                <li>Enter your bKash PIN to confirm</li>
+                            </ol>
+                        </div>
+                        <div id="nagadInstructions" class="payment-instruction hidden">
+                            <ol class="list-decimal list-inside text-sm space-y-1">
+                                <li>Go to your Nagad Mobile Menu by dialing <span class="font-bold">*167#</span></li>
+                                <li>Select <span class="font-bold">"Send Money"</span></li>
+                                <li>Enter our Nagad Account: <span class="font-bold">017XXXXXXXX</span></li>
+                                <li>Enter Amount: <span id="nagadAmount" class="font-bold">৳100</span></li>
+                                <li>Enter Reference: <span id="nagadRef" class="font-bold">ABRI1234</span></li>
+                                <li>Enter your Nagad PIN to confirm</li>
+                            </ol>
+                        </div>
+                        <div id="rocketInstructions" class="payment-instruction hidden">
+                            <ol class="list-decimal list-inside text-sm space-y-1">
+                                <li>Go to your Rocket Mobile Menu by dialing <span class="font-bold">*322#</span></li>
+                                <li>Select <span class="font-bold">"Send Money"</span></li>
+                                <li>Enter our Rocket Account: <span class="font-bold">017XXXXXXXX</span></li>
+                                <li>Enter Amount: <span id="rocketAmount" class="font-bold">৳100</span></li>
+                                <li>Enter Reference: <span id="rocketRef" class="font-bold">ABRI1234</span></li>
+                                <li>Enter your Rocket PIN to confirm</li>
+                            </ol>
+                        </div>
+                    </div>
+
+                    <!-- Transaction ID Input -->
+                    <div id="transactionSection" class="hidden mb-6">
+                        <h3 class="text-lg font-medium mb-3">Transaction Details</h3>
+                        <div class="mb-3">
+                            <label for="transactionId" class="block text-sm font-medium text-gray-700 mb-1">Transaction ID</label>
+                            <input type="text" id="transactionId" 
+                                   class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                   placeholder="Enter your transaction ID">
+                        </div>
+                        <div>
+                            <label for="senderNumber" class="block text-sm font-medium text-gray-700 mb-1">Your Mobile Number</label>
+                            <div class="flex">
+                                <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-200 text-gray-700 text-sm">+880</span>
+                                <input type="tel" id="senderNumber" 
+                                       class="w-full px-4 py-2 rounded-r-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                       pattern="[0-9]{10}" placeholder="1XXXXXXXXX">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex justify-end">
+                        <button id="submitBtn" onclick="submitDeposit()" 
+                                class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold hidden">
+                            Confirm Deposit
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Bank Transfer Tab Content -->
+                <div id="bank-transfer" class="tab-content">
+                    <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+                        <div class="flex items-start">
+                            <div class="flex-shrink-0">
+                                <i class="fas fa-exclamation-circle text-yellow-500 text-xl mt-1"></i>
+                            </div>
+                            <div class="ml-3">
+                                <h3 class="text-sm font-medium text-yellow-800">Bank Transfer Notice</h3>
+                                <div class="mt-2 text-sm text-yellow-700">
+                                    <p>Bank transfers may take 1-2 business days to process. For instant deposits, please use Mobile Banking options.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <h3 class="text-lg font-medium mb-3">Bank Account Details</h3>
+                            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                                <div class="mb-3">
+                                    <span class="block text-sm font-medium text-gray-500">Bank Name</span>
+                                    <span class="font-bold">Dutch-Bangla Bank Limited</span>
+                                </div>
+                                <div class="mb-3">
+                                    <span class="block text-sm font-medium text-gray-500">Account Name</span>
+                                    <span class="font-bold">Abri Betting Ltd.</span>
+                                </div>
+                                <div class="mb-3">
+                                    <span class="block text-sm font-medium text-gray-500">Account Number</span>
+                                    <span class="font-bold">123.456.7890</span>
+                                </div>
+                                <div class="mb-3">
+                                    <span class="block text-sm font-medium text-gray-500">Branch</span>
+                                    <span class="font-bold">Gulshan Branch, Dhaka</span>
+                                </div>
+                                <div>
+                                    <span class="block text-sm font-medium text-gray-500">Routing Number</span>
+                                    <span class="font-bold">090270528</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="text-lg font-medium mb-3">Deposit Information</h3>
+                            <div class="mb-4">
+                                <label for="bankAmount" class="block text-sm font-medium text-gray-700 mb-1">Amount (BDT)</label>
+                                <input type="number" id="bankAmount" min="1000" value="1000" step="100" 
+                                       class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="bankSenderName" class="block text-sm font-medium text-gray-700 mb-1">Your Name as in Bank</label>
+                                <input type="text" id="bankSenderName" 
+                                       class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="bankTransactionId" class="block text-sm font-medium text-gray-700 mb-1">Transaction ID/Ref</label>
+                                <input type="text" id="bankTransactionId" 
+                                       class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            </div>
+                            <div class="mb-4">
+                                <label for="bankSenderNumber" class="block text-sm font-medium text-gray-700 mb-1">Your Mobile Number</label>
+                                <div class="flex">
+                                    <span class="inline-flex items-center px-3 rounded-l-lg border border-r-0 border-gray-300 bg-gray-200 text-gray-700 text-sm">+880</span>
+                                    <input type="tel" id="bankSenderNumber" 
+                                           class="w-full px-4 py-2 rounded-r-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500" 
+                                           pattern="[0-9]{10}" placeholder="1XXXXXXXXX">
+                                </div>
+                            </div>
+                            <button onclick="submitBankDeposit()" 
+                                    class="w-full bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-bold">
+                                Submit Bank Deposit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tab functionality
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.tab-btn').forEach(t => {
+                    t.classList.remove('border-blue-500', 'text-blue-500');
+                    t.classList.add('text-gray-500');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('border-blue-500', 'text-blue-500');
+                this.classList.remove('text-gray-500');
+                
+                // Hide all tab contents
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Show selected tab content
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Payment method selection
+        function selectPaymentMethod(method) {
+            // Remove selected class from all methods
+            document.querySelectorAll('.payment-method').forEach(el => {
+                el.classList.remove('selected');
+            });
+            
+            // Add selected class to clicked method
+            document.querySelector(`.payment-method[data-method="${method}"]`).classList.add('selected');
+            
+            // Show payment instructions
+            document.getElementById('paymentInstructions').classList.remove('hidden');
+            
+            // Hide all instruction sets
+            document.querySelectorAll('.payment-instruction').forEach(el => {
+                el.classList.add('hidden');
+            });
+            
+            // Show
