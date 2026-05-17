@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abri Betting - Support</title>
+    <style>
+        /* Root variables for colors and styles */
+        
+         :root {
+            --primary-green: #020202;
+            --dark-green: #165c2a;
+            --orange: #f6a623;
+            --light-gray: #f4f6f8;
+            --white: #ffffff;
+            --text-dark: #212121;
+            --text-muted: #606770;
+            --border-radius: 10px;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            margin: 0;
+            font-family: var(--font-family);
+            background-color: var(--light-gray);
+            color: var(--text-dark);
+            display: flex;
+            min-height: 100vh;
+        }
+        /* Sidebar */
+        
+        aside.sidebar {
+            width: 260px;
+            background-color: var(--dark-green);
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            padding-top: 28px;
+            box-shadow: 2px 0 8px var(--shadow);
+        }
+        
+        aside .brand {
+            font-size: 1.6rem;
+            font-weight: 700;
+            padding: 0 28px;
+            margin-bottom: 40px;
+        }
+        
+        aside .brand span.orange {
+            color: var(--orange);
+        }
+        
+        ul.menu {
+            list-style: none;
+            margin: 0;
+            padding: 0 16px;
+            flex-grow: 1;
+        }
+        
+        ul.menu li {
+            margin-bottom: 20px;
+        }
+        
+        ul.menu li a {
+            display: flex;
+            align-items: center;
+            color: var(--white);
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: var(--border-radius);
+            transition: background-color 0.2s ease;
+        }
+        
+        ul.menu li a:hover,
+        ul.menu li a.active {
+            background-color: var(--primary-green);
+        }
+        
+        ul.menu li a svg {
+            margin-right: 12px;
+            min-width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+        
+        aside .user-info {
+            margin: 24px 16px;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        aside .user-info strong {
+            font-weight: 600;
+            opacity: 0.9;
+        }
+        /* Main Content */
+        
+        main.content {
+            flex-grow: 1;
+            background-color: var(--light-gray);
+            padding: 28px 36px;
+        }
+        
+        header.page-header {
+            font-size: 1.6rem;
+            font-weight: 700;
+            margin-bottom: 28px;
+            color: var(--dark-green);
+        }
+        /* Support Panel */
+        
+        section.support-panel {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            box-shadow: 0 3px 15px var(--shadow);
+            padding: 28px 36px;
+            max-width: 900px;
+        }
+        
+        section.support-panel h2 {
+            font-weight: 700;
+            margin-bottom: 22px;
+            color: var(--dark-green);
+        }
+        /* Support Tickets Table */
+        
+        .tickets-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+        
+        .tickets-table th,
+        .tickets-table td {
+            padding: 12px 16px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .tickets-table th {
+            background-color: var(--light-gray);
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+        
+        .tickets-table td {
+            color: var(--text-muted);
+        }
+        
+        .status {
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        
+        .status.open {
+            background-color: #fef3c7;
+            color: #d97706;
+        }
+        
+        .status.closed {
+            background-color: #d1fae5;
+            color: #065f46;
+        }
+        
+        .status.pending {
+            background-color: #dbeafe;
+            color: #1e40af;
+        }
+        
+        .action-btn {
+            background-color: var(--orange);
+            color: var(--white);
+            border: none;
+            border-radius: var(--border-radius);
+            padding: 6px 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .action-btn:hover {
+            background-color: #cc8507;
+        }
+        /* Contact Info */
+        
+        .contact-info {
+            margin-top: 32px;
+            padding: 20px;
+            background-color: var(--light-gray);
+            border-radius: var(--border-radius);
+        }
+        
+        .contact-info h3 {
+            margin-bottom: 16px;
+            color: var(--dark-green);
+            font-weight: 700;
+        }
+        
+        .contact-info p {
+            margin: 8px 0;
+            color: var(--text-muted);
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            aside.sidebar {
+                width: 200px;
+            }
+            main.content {
+                padding: 20px;
+            }
+            section.support-panel {
+                padding: 20px;
+            }
+            .tickets-table {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <aside class="sidebar" aria-label="Sidebar navigation">
+        <div class="brand">ABRI <span class="orange">BETTING</span></div>
+        <ul class="menu">
+            <li>
+                <a href="#" aria-current="page">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2h4v20h-4V2z"/></svg> Dashboard
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/></svg> Users
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/></svg> Bets & Odds
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="4,4 20,4 20,20 4,20"/></svg> Transactions
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a8 8 0 0 1 8 8v7h-16v-7a8 8 0 0 1 8-8z"/></svg> Security
+                </a>
+            </li>
+            <li>
+                <a href="#" class="active">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18v-6h6v6"/></svg> Support
+                </a>
+            </li>
+        </ul>
+        <div class="user-info">
+            Admin User<br />
+            <strong>Super Admin</strong>
+        </div>
+    </aside>
+
+    <main class="content" role="main" aria-label="Support page">
+        <header class="page-header">Support</header>
+
+        <section class="support-panel" aria-labelledby="support-title">
+            <h2 id="support-title">Support Tickets</h2>
+
+            <table class="tickets-table" aria-label="Support tickets table">
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>User</th>
+                        <th>Subject</th>
+                        <th>Status</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#12345</td>
+                        <td>John Doe</td>
+                        <td>Deposit Issue</td>
+                        <td><span class="status open">Open</span></td>
+                        <td>2023-10-01</td>
+                        <td><button class="action-btn">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#12346</td>
+                        <td>Jane Smith</td>
+                        <td>Withdrawal Delay</td>
+                        <td><span class="status pending">Pending</span></td>
+                        <td>2023-10-02</td>
+                        <td><button class="action-btn">View</button></td>
+                    </tr>
+                    <tr>
+                        <td>#12347</td>
+                        <td>Bob Johnson</td>
+                        <td>Account Verification</td>
+                        <td><span class="status closed">Closed</span></td>
+                        <td>2023-10-03</td>
+                        <td><button class="action-btn">View</button></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="contact-info">
+                <h3>Contact Information</h3>
+                <p><strong>Email:</strong> support@abribetting.com</p>
+                <p><strong>Phone:</strong> +880 609221481</p>
+                <p><strong>Hours:</strong> 24/7 Support</p>
+            </div>
+        </section>
+    </main>
+
+</body>
+
+</html>

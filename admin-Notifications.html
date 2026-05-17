@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abri Betting - Export Transactions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #246c4c; /* Dark green */
+            --primary-dark: #1a5038;
+            --secondary: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        .card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        
+        .bdtsymbol:before {
+            content: "৳";
+            margin-right: 2px;
+        }
+        
+        .checkbox-container:hover .checkbox-label {
+            color: var(--primary);
+        }
+        
+        .datepicker-input {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' class='h-5 w-5 text-gray-400' viewBox='0 0 20 20' fill='currentColor'%3E%3Cpath fill-rule='evenodd' d='M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z' clip-rule='evenodd' /%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 1.5em 1.5em;
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6">
+        <div class="flex justify-between items-center mb-6">
+            <div>
+                <h1 class="text-2xl font-semibold text-gray-900">Export Transactions</h1>
+                <p class="text-sm text-gray-500">Generate and download transaction reports</p>
+            </div>
+            <button onclick="window.history.back()" class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-4 py-2 rounded-lg flex items-center">
+                <i class="fas fa-arrow-left mr-2"></i> Back
+            </button>
+        </div>
+
+        <!-- Export Options Card -->
+        <div class="card bg-white p-6 rounded-lg mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Export Settings</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Date Range -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <input type="date" class="datepicker-input w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                        </div>
+                        <div>
+                            <input type="date" class="datepicker-input w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Transaction Type -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Transaction Type</label>
+                    <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                        <option value="all">All Types</option>
+                        <option value="deposit">Deposits</option>
+                        <option value="withdrawal">Withdrawals</option>
+                        <option value="bet">Bets</option>
+                        <option value="winning">Winnings</option>
+                        <option value="bonus">Bonuses</option>
+                    </select>
+                </div>
+                
+                <!-- Status -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                        <option value="all">All Statuses</option>
+                        <option value="completed">Completed</option>
+                        <option value="pending">Pending</option>
+                        <option value="failed">Failed</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                
+                <!-- Payment Method -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Payment Method</label>
+                    <select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                        <option value="all">All Methods</option>
+                        <option value="bkash">bKash</option>
+                        <option value="nagad">Nagad</option>
+                        <option value="rocket">Rocket</option>
+                        <option value="bank">Bank Transfer</option>
+                        <option value="card">Credit/Debit Card</option>
+                    </select>
+                </div>
+                
+                <!-- Minimum Amount -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Minimum Amount (BDT)</label>
+                    <div class="relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-500">৳</span>
+                        </div>
+                        <input type="number" placeholder="0" class="focus:ring-green-500 focus:border-green-500 block w-full pl-10 pr-12 py-2 border-gray-300 rounded-lg">
+                    </div>
+                </div>
+                
+                <!-- Maximum Amount -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Maximum Amount (BDT)</label>
+                    <div class="relative rounded-md shadow-sm">
+                        <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                            <span class="text-gray-500">৳</span>
+                        </div>
+                        <input type="number" placeholder="No limit" class="focus:ring-green-500 focus:border-green-500 block w-full pl-10 pr-12 py-2 border-gray-300 rounded-lg">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Advanced Options -->
+            <div class="mt-6">
+                <button id="toggleAdvanced" class="text-green-600 hover:text-green-800 text-sm font-medium flex items-center">
+                    <i class="fas fa-cog mr-1"></i> Advanced Options
+                    <i class="fas fa-chevron-down ml-1 text-xs"></i>
+                </button>
+                
+                <div id="advancedOptions" class="hidden mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- User Filter -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">User Filter</label>
+                        <input type="text" placeholder="User ID, name, phone or email" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                    </div>
+                    
+                    <!-- Transaction ID -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Transaction ID</label>
+                        <input type="text" placeholder="Specific transaction ID" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                    </div>
+                    
+                    <!-- Bet Reference -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Bet Reference</label>
+                        <input type="text" placeholder="For bet-related transactions" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Export Format Card -->
+        <div class="card bg-white p-6 rounded-lg mb-6">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Export Format</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <!-- Format Options -->
+                <div class="checkbox-container flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer">
+                    <input id="format-csv" type="radio" name="export-format" value="csv" checked class="h-4 w-4 text-green-600 focus:ring-green-500">
+                    <label for="format-csv" class="checkbox-label ml-2 block text-sm text-gray-900">
+                        <span class="font-medium">CSV</span>
+                        <span class="text-gray-500 block">Comma-separated values</span>
+                    </label>
+                </div>
+                
+                <div class="checkbox-container flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer">
+                    <input id="format-excel" type="radio" name="export-format" value="excel" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                    <label for="format-excel" class="checkbox-label ml-2 block text-sm text-gray-900">
+                        <span class="font-medium">Excel</span>
+                        <span class="text-gray-500 block">Microsoft Excel (.xlsx)</span>
+                    </label>
+                </div>
+                
+                <div class="checkbox-container flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer">
+                    <input id="format-pdf" type="radio" name="export-format" value="pdf" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                    <label for="format-pdf" class="checkbox-label ml-2 block text-sm text-gray-900">
+                        <span class="font-medium">PDF</span>
+                        <span class="text-gray-500 block">Portable Document Format</span>
+                    </label>
+                </div>
+                
+                <div class="checkbox-container flex items-center p-3 border border-gray-200 rounded-lg cursor-pointer">
+                    <input id="format-json" type="radio" name="export-format" value="json" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                    <label for="format-json" class="checkbox-label ml-2 block text-sm text-gray-900">
+                        <span class="font-medium">JSON</span>
+                        <span class="text-gray-500 block">JavaScript Object Notation</span>
+                    </label>
+                </div>
+            </div>
+            
+            <!-- Columns Selection -->
+            <div class="mt-6">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Select Columns to Include</label>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
+                    <div class="flex items-center">
+                        <input id="col-id" type="checkbox" checked class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-id" class="ml-2 block text-sm text-gray-900">Transaction ID</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-date" type="checkbox" checked class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-date" class="ml-2 block text-sm text-gray-900">Date/Time</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-user" type="checkbox" checked class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-user" class="ml-2 block text-sm text-gray-900">User Info</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-type" type="checkbox" checked class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-type" class="ml-2 block text-sm text-gray-900">Type</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-amount" type="checkbox" checked class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-amount" class="ml-2 block text-sm text-gray-900">Amount</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-method" type="checkbox" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-method" class="ml-2 block text-sm text-gray-900">Method</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-status" type="checkbox" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-status" class="ml-2 block text-sm text-gray-900">Status</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-reference" type="checkbox" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-reference" class="ml-2 block text-sm text-gray-900">Reference</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-ip" type="checkbox" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-ip" class="ml-2 block text-sm text-gray-900">IP Address</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input id="col-device" type="checkbox" class="h-4 w-4 text-green-600 focus:ring-green-500">
+                        <label for="col-device" class="ml-2 block text-sm text-gray-900">Device Info</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Export Action -->
+        <div class="flex justify-end space-x-3">
+            <button class="bg-gray-200 hover:bg-gray-300 text-gray-800 px-6 py-2 rounded-lg flex items-center">
+                <i class="fas fa-sync-alt mr-2"></i> Reset Filters
+            </button>
+            <button id="exportBtn" class="bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg flex items-center">
+                <i class="fas fa-file-export mr-2"></i> Export Transactions
+            </button>
+        </div>
+        
+        <!-- Preview Section -->
+        <div class="card bg-white p-6 rounded-lg mt-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-lg font-semibold text-gray-900">Export Preview</h2>
+                <span class="text-sm text-gray-500">Approx. 1,245 transactions match your filters</span>
+            </div>
+            
+            <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <div class="text-center py-8">
+                    <i class="fas fa-table text-gray-300 text-4xl mb-2"></i>
+                    <p class="text-gray-500">Preview will appear here after applying filters</p>
+                    <p class="text-sm text-gray-400 mt-1">Export to see the complete data</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Toggle advanced options
+        document.getElementById('toggleAdvanced').addEventListener('click', function() {
+            const options = document.getElementById('advancedOptions');
+            const icon = this.querySelector('.fa-chevron-down');
+            
+            if (options.classList.contains('hidden')) {
+                options.classList.remove('hidden');
+                icon.classList.remove('fa-chevron-down');
+                icon.classList.add('fa-chevron-up');
+            } else {
+                options.classList.add('hidden');
+                icon.classList.remove('fa-chevron-up');
+                icon.classList.add('fa-chevron-down');
+            }
+        });
+        
+        // Export button functionality
+        document.getElementById('exportBtn').addEventListener('click', function() {
+            // In

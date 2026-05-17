@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Abri Betting - Settings</title>
+  <style>
+    /* Root variables */
+    :root {
+      --green-dark: #2e7d32;
+      --green-light: #a5d6a7;
+      --orange: #f6a623;
+      --dark-green: #165c2a;
+      --gray-light: #f7f8fa;
+      --gray-dark: #4a4a4a;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --border-radius: 10px;
+      --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      --text-color: #212121;
+      --text-muted: #606770;
+      --background: #fff;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-family);
+      background-color: #f5f7fa;
+      color: var(--text-color);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: white;
+      padding: 16px 24px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      border-bottom: 1px solid #ddd;
+      color: var(--dark-green);
+      box-shadow: 0 1px 4px var(--shadow);
+    }
+
+    main {
+      max-width: 1100px;
+      margin: 24px auto;
+      background: var(--background);
+      border-radius: var(--border-radius);
+      padding: 28px 36px;
+      box-shadow: 0 5px 20px var(--shadow);
+    }
+
+    h1 {
+      margin-bottom: 24px;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--dark-green);
+      border-bottom: 2px solid var(--orange);
+      padding-bottom: 6px;
+      width: max-content;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px 48px;
+    }
+
+    /* Full width for some options */
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: var(--green-dark);
+      user-select: none;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.8px solid #c3cedf;
+      border-radius: var(--border-radius);
+      font-size: 1rem;
+      transition: 0.3s border-color ease;
+    }
+    input[type="text"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--orange);
+      outline: none;
+    }
+
+    /* Specialized inputs */
+    input[type="checkbox"] {
+      width: auto;
+      margin-right: 8px;
+      cursor: pointer;
+    }
+
+    /* Buttons */
+    .btn-submit {
+      grid-column: 1 / -1;
+      background-color: var(--orange);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      padding: 14px 0;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 3px 8px rgb(246 166 35 / 0.5);
+      user-select: none;
+    }
+    .btn-submit:hover {
+      background-color: #cc8507;
+      box-shadow: 0 4px 12px rgb(204 133 7 / 0.7);
+    }
+
+    /* Section heading */
+    fieldset {
+      border: 1.8px solid #c3cedf;
+      border-radius: var(--border-radius);
+      padding: 18px 24px 28px;
+      margin-bottom: 28px;
+    }
+
+    legend {
+      padding: 0 12px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--green-dark);
+      user-select: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      form {
+        grid-template-columns: 1fr;
+      }
+      .btn-submit {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>ABRI BETTING - Settings</header>
+  <main>
+    <h1>Settings</h1>
+    <form autocomplete="off">
+      <!-- General Settings -->
+      <fieldset>
+        <legend>General</legend>
+        <label for="siteName">Site Name</label>
+        <input type="text" id="siteName" name="siteName" placeholder="Abri Betting" required />
+
+        <label for="currency">Currency</label>
+        <select id="currency" name="currency" required>
+          <option value="BDT" selected>BDT (Bangladeshi Taka)</option>
+          <option value="USD">USD (US Dollar)</option>
+          <option value="EUR">EUR (Euro)</option>
+          <option value="INR">INR (Indian Rupee)</option>
+        </select>
+
+        <label for="minBetAmount">Minimum Bet Amount (৳)</label>
+        <input type="number" id="minBetAmount" name="minBetAmount" min="1" value="10" required />
+
+        <label for="maxBetAmount">Maximum Bet Amount (৳)</label>
+        <input type="number" id="maxBetAmount" name="maxBetAmount" min="1" value="100000" required />
+      </fieldset>
+
+      <!-- Betting Options -->
+      <fieldset>
+        <legend>Betting Options</legend>
+        <label>
+          <input type="checkbox" id="enableLiveBets" name="enableLiveBets" checked />
+          Enable Live Betting
+        </label>
+
+        <label>
+          <input type="checkbox" id="enableCashout" name="enableCashout" />
+          Enable Cash Out Option
+        </label>
+
+        <label for="defaultOddsFormat">Default Odds Format</label>
+        <select id="defaultOddsFormat" name="defaultOddsFormat" required>
+          <option value="decimal">Decimal</option>
+          <option value="fractional">Fractional</option>
+          <option value="american">American</option>
+        </select>
+
+        <label for="maxProfitLimit">Maximum Profit Limit (৳)</label>
+        <input type="number" id="maxProfitLimit" name="maxProfitLimit" value="200000" min="0" />
+      </fieldset>
+
+      <!-- Payment Settings -->
+      <fieldset>
+        <legend>Payments</legend>
+        <label for="depositMin">Minimum Deposit Amount (৳)</label>
+        <input type="number" id="depositMin" name="depositMin" min="0" value="100" />
+
+        <label for="depositMax">Maximum Deposit Amount (৳)</label>
+        <input type="number" id="depositMax" name="depositMax" min="0" value="1000000" />
+
+        <label for="withdrawMin">Minimum Withdrawal Amount (৳)</label>
+        <input type="number" id="withdrawMin" name="withdrawMin" min="0" value="500" />
+
+        <label for="withdrawMax">Maximum Withdrawal Amount (৳)</label>
+        <input type="number" id="withdrawMax" name="withdrawMax" min="0" value="500000" />
+
+        <label>
+          <input type="checkbox" id="enableAutoWithdraw" name="enableAutoWithdraw" />
+          Enable Auto Withdrawal Processing
+        </label>
+      </fieldset>
+
+      <!-- Security Settings -->
+      <fieldset>
+        <legend>Security</legend>
+        <label>
+          <input type="checkbox" id="enable2FA" name="enable2FA" />
+          Enable Two-Factor Authentication (2FA) for Users
+        </label>
+
+        <label for="maxLoginAttempts">Maximum Login Attempts</label>
+        <input type="number" id="maxLoginAttempts" name="maxLoginAttempts" min="1" max="10" value="5" />
+
+        <label for="sessionTimeout">Session Timeout (minutes)</label>
+        <input type="number" id="sessionTimeout" name="sessionTimeout" min="5" max="180" value="30" />
+      </fieldset>
+
+      <!-- Notifications -->
+      <fieldset>
+        <legend>Notifications</legend>
+        <label>
+          <input type="checkbox" id="notifyUserLogin" name="notifyUserLogin" checked />
+          Notify Admin on User Login
+        </label>
+        <label>
+          <input type="checkbox" id="notifyLargeWithdrawal" name="notifyLargeWithdrawal" checked />
+          Notify Admin on Large Withdrawals
+        </label>
+        <label>
+          <input type="checkbox" id="notifyLowBalance" name="notifyLowBalance" />
+          Notify Users on Low Balance
+        </label>
+      </fieldset>
+
+      <button type="submit" class="btn-submit">Save Settings</button>
+    </form>
+  </main>
+</body>
+</html>

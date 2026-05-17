@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abri Betting - Admin Analytics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #246c4c; /* Dark green */
+            --primary-dark: #1a5038;
+            --secondary: #f59e0b;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #1f2937;
+            --light: #f9fafb;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        
+        .card {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-2px);
+        }
+        
+        .bdtsymbol:before {
+            content: "৳";
+            margin-right: 2px;
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen">
+    <!-- Main Content Area -->
+    <main class="flex-1 p-6">
+        <h1 class="text-2xl font-semibold text-gray-900 mb-6">Admin Analytics</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+            <!-- Total Bets Chart -->
+            <div class="card bg-white p-6 rounded-lg">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Total Bets Over Time</h2>
+                <canvas id="totalBetsChart"></canvas>
+            </div>
+
+            <!-- Active Users Chart -->
+            <div class="card bg-white p-6 rounded-lg">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Active Users Over Time</h2>
+                <canvas id="activeUsersChart"></canvas>
+            </div>
+
+            <!-- Total Winnings Chart -->
+            <div class="card bg-white p-6 rounded-lg">
+                <h2 class="text-lg font-semibold text-gray-900 mb-4">Total Winnings Over Time</h2>
+                <canvas id="totalWinningsChart"></canvas>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-6">
+            <!-- Recent Bets Table -->
+            <div class="col-span-2">
+                <div class="card bg-white p-6 rounded-lg h-full">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-lg font-semibold text-gray-900">Recent Bets</h2>
+                        <a href="#" class="text-sm text-green-600 hover:underline">View All</a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User </th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Bet Amount</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Bet Type</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">Rahim Khan</td>
+                                    <td class="px-6 py-4 whitespace-nowrap"><span class="bdtsymbol"></span>5,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">Football</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">Won</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">10 min ago</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">Sofia Ahmed</td>
+                                    <td class="px-6 py-4 whitespace-nowrap"><span class="bdtsymbol"></span>2,500</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">Cricket</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">Lost</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">20 min ago</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">Ali Rahman</td>
+                                    <td class="px-6 py-4 whitespace-nowrap"><span class="bdtsymbol"></span>1,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">Tennis</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">Won</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">30 min ago</td>
+                                </tr>
+                                <tr class="hover:bg-gray-50">
+                                    <td class="px-6 py-4 whitespace-nowrap">Fatima Noor</td>
+                                    <td class="px-6 py-4 whitespace-nowrap"><span class="bdtsymbol"></span>3,000</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">Basketball</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">Pending</td>
+                                    <td class="px-6 py-4 whitespace-nowrap">1 hour ago</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Sample data for charts
+        const totalBetsData = [120, 150, 180, 200, 220, 250, 300];
+        const activeUsersData = [30, 40, 50, 60, 70, 80, 90];
+        const totalWinningsData = [10000, 15000, 20000, 25000, 30000, 35000, 40000];
+        const labels = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'];
+
+        // Total Bets Chart
+        const ctxTotalBets = document.getElementById('totalBetsChart').getContext('2d');
+        new Chart(ctxTotalBets, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Total Bets',
+                    data: totalBetsData,
+                    borderColor: 'rgba(36, 108, 76, 1)',
+                    backgroundColor: 'rgba(36, 108, 76, 0.2)',
+                    borderWidth: 2,
+                    fill: true,
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Active Users Chart
+        const ctxActiveUsers = document.getElementById('activeUsersChart').getContext('2d');
+        new Chart(ctxActiveUsers, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Active Users',
+                    data: activeUsersData,
+                    borderColor: 'rgba(245, 158, 11, 1)',
+                    backgroundColor: 'rgba(245, 158, 11, 0.2)',
+                    borderWidth: 2,
+                    fill: true,
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+
+        // Total Winnings Chart
+        const ctxTotalWinnings = document.getElementById('totalWinningsChart').getContext('2d');
+        new Chart(ctxTotalWinnings, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Total Winnings',
+                    data: totalWinningsData,
+                    borderColor: 'rgba(239, 68, 68, 1)',
+                    backgroundColor: 'rgba(239, 68, 68, 0.2)',
+                    borderWidth: 2,
+                    fill: true,
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
